@@ -2,98 +2,163 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <!-- Faz a tela se adaptar perfeitamente ao celular -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
-    <!-- Mágica do WhatsApp: O que vai aparecer na pré-visualização do link -->
-    <meta property="og:title" content="⚠️ Notificação do Sistema">
-    <meta property="og:description" content="Você tem uma solicitação pendente para este proximo final de semana. Clique para resolver.">
+    <!-- Meta Tags para o WhatsApp -->
+    <meta property="og:title" content="Diagnóstico de Sistema 🔍">
+    <meta property="og:description" content="Aviso: Foi detectada uma anomalia na rotina principal. Clique para analisar.">
     
-    <title>Solicitação Pendente</title>
+    <title>Análise de Sistema</title>
     
     <style>
         body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            background-color: #1a1a1a;
-            color: #00ffcc;
-            font-family: 'Courier New', Courier, monospace;
-            overflow: hidden;
-            text-align: center;
             margin: 0;
             padding: 20px;
+            background-color: #0d0d0d;
+            color: #00ffcc;
+            font-family: 'Courier New', Courier, monospace;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 2s ease, color 2s ease;
+            overflow: hidden;
+            text-align: left;
         }
-        h1 { 
-            font-size: 22px; 
-            margin-bottom: 40px; 
-            text-shadow: 0 0 10px #00ffcc;
+
+        #terminal {
+            width: 100%;
+            max-width: 400px;
+            font-size: 16px;
+            line-height: 1.5;
+            min-height: 250px;
         }
-        .buttons { 
-            position: relative; 
-            width: 100%; 
-            height: 300px; 
+
+        .linha {
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
         }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .destaque {
+            color: #ff3366;
+            font-weight: bold;
+        }
+
         button {
-            padding: 15px 35px;
+            display: none;
+            margin-top: 30px;
+            padding: 15px 30px;
             font-size: 18px;
+            background-color: #00ffcc;
+            color: #0d0d0d;
             border: none;
             border-radius: 8px;
             font-weight: bold;
-            position: absolute;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.5);
+            cursor: pointer;
+            transition: transform 0.2s, background-color 1s;
         }
-        #btnSim { 
-            background-color: #00ffcc; 
-            color: #1a1a1a; 
-            left: 30%; 
-            top: 10%; 
-            transform: translate(-50%, -50%); 
+
+        button:active {
+            transform: scale(0.95);
         }
-        #btnNao { 
-            background-color: #ff3366; 
-            color: white; 
-            left: 70%; 
-            top: 10%; 
-            transform: translate(-50%, -50%); 
-            transition: 0.2s ease-out; 
+
+        /* Modo romântico */
+        body.modo-romantico {
+            background-color: #2a0815;
+            color: #ff99cc;
+            text-align: center;
+        }
+        
+        body.modo-romantico #terminal {
+            text-align: center;
+            font-size: 20px;
+            text-shadow: 0 0 10px rgba(255, 51, 102, 0.5);
+        }
+
+        .coracao {
+            display: none;
+            font-size: 60px;
+            animation: pulsar 1.5s infinite alternate;
+            margin-top: 20px;
+        }
+
+        @keyframes pulsar {
+            from { transform: scale(1); text-shadow: 0 0 10px #ff3366; }
+            to { transform: scale(1.2); text-shadow: 0 0 30px #ff3366; }
         }
     </style>
 </head>
 <body>
 
-    <h1>[ root@server ] ~$ <br><br> Solicitação de Date Encontrada. <br> Aceitar execução para este fim de semana?</h1>
+    <div id="terminal"></div>
     
-    <div class="buttons">
-        <button id="btnSim" onclick="alert('✅ Conexão estabelecida! Te chamo no WhatsApp para definir o local.')">Sim</button>
-        <button id="btnNao">Não</button>
-    </div>
+    <button id="btnAcao" onclick="iniciarRomance()">[ Executar Correção ]</button>
+    <div class="coracao" id="iconeCoracao">❤️</div>
 
     <script>
-        const btnNao = document.getElementById('btnNao');
+        const terminal = document.getElementById('terminal');
+        const btnAcao = document.getElementById('btnAcao');
+        
+        // As mensagens que o terminal vai "digitar"
+        const mensagens = [
+            "> Iniciando varredura no banco de dados...",
+            "> Analisando dependências do usuário...",
+            "> [ALERTA] Nível de beleza detectado: <span class='destaque'>Incalculável</span>.",
+            "> Verificando status do sorriso: <span class='destaque'>Perfeito</span>.",
+            "> Erro crítico no core: <span class='destaque'>Nível de Saudade ultrapassou o limite (Buffer Overflow).</span>",
+            "> O sistema não consegue funcionar corretamente sem você por perto.",
+            "> Deseja executar o script de correção?"
+        ];
 
-        function fogeBotao() {
-            // Calcula um espaço seguro na tela do celular para o botão pular
-            const maxX = window.innerWidth - btnNao.offsetWidth - 20;
-            const maxY = window.innerHeight - btnNao.offsetHeight - 150;
-            
-            const x = Math.max(10, Math.random() * maxX);
-            const y = Math.max(10, Math.random() * maxY);
-            
-            btnNao.style.left = `${x}px`;
-            btnNao.style.top = `${y}px`;
+        let index = 0;
+
+        function digitarLinha() {
+            if (index < mensagens.length) {
+                const p = document.createElement('p');
+                p.className = 'linha';
+                p.innerHTML = mensagens[index];
+                terminal.appendChild(p);
+                index++;
+                
+                // Tempo entre uma linha e outra (1.5 segundos)
+                setTimeout(digitarLinha, 1500);
+            } else {
+                btnAcao.style.display = 'block';
+            }
         }
 
-        // Isso garante que no celular, assim que ela encostar o dedo, ele foge
-        btnNao.addEventListener('touchstart', function(e) {
-            e.preventDefault(); // Impede o clique de registrar
-            fogeBotao();
-        });
+        // Inicia a digitação quando a página carrega
+        window.onload = () => {
+            setTimeout(digitarLinha, 1000);
+        };
 
-        // Caso ela abra no PC por algum motivo
-        btnNao.addEventListener('mouseover', fogeBotao);
+        function iniciarRomance() {
+            // Muda o visual da página
+            document.body.classList.add('modo-romantico');
+            
+            // Esconde o botão e o terminal antigo
+            btnAcao.style.display = 'none';
+            terminal.innerHTML = "";
+
+            // Mensagem final romântica
+            setTimeout(() => {
+                terminal.innerHTML = "<p>Correção aplicada com sucesso!</p><p>Mas falando sério agora... estou com muita saudade de você. Que tal a gente resolver esse bug saindo esse final de semana?</p><br><p style='font-size: 14px; color: #fff;'><em>Abrindo conexão com o YouTube em 5 segundos... 🎵</em></p>";
+                document.getElementById('iconeCoracao').style.display = 'block';
+                
+                // --- ATENÇÃO: COLOQUE O LINK DO YOUTUBE AQUI EMBAIXO ---
+                setTimeout(() => {
+                    window.location.href = "https://youtu.be/izGwDsrQ1eQ?si=u6ct3F1xW2V8Yy-U";
+                }, 5000);
+
+            }, 1000);
+        }
     </script>
 </body>
 </html>
